@@ -13,6 +13,11 @@ namespace OrderInventory.Domain.Common
         private readonly List<IDomainEvent> _domainEvents = [];
 
         public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
+
+        public void ClearDomainEvents()
+        {
+            _domainEvents.Clear();
+        }
         public override bool Equals(object? obj)
         {
             return obj is Entity<TId> entity && Equals(entity);
@@ -21,8 +26,9 @@ namespace OrderInventory.Domain.Common
         {
             if(other is null)
                 return false;
-            if (ReferenceEquals(this, other)) ;
-            if(GetType() != other.GetType())
+            if (ReferenceEquals(this, other))
+                return true;
+            if (GetType() != other.GetType())
                 return false;
 
             return EqualityComparer<TId>.Default.Equals(Id, other.Id);
