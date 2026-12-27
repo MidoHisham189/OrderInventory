@@ -18,6 +18,11 @@ namespace OrderInventory.Domain.Common
         {
             _domainEvents.Clear();
         }
+
+        public void AddDomainEvent(IDomainEvent domainEvent)
+        {
+            _domainEvents.Add(domainEvent);
+        }
         public override bool Equals(object? obj)
         {
             return obj is Entity<TId> entity && Equals(entity);
